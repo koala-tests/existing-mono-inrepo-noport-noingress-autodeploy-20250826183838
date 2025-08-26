@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: existing-mono-inrepo-noport-noingress-autodeploy-20250826183838
+  labels:
+    app: existing-mono-inrepo-noport-noingress-autodeploy-20250826183838
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: existing-mono-inrepo-noport-noingress-autodeploy-20250826183838
+  template:
+    spec:
+      containers:
+      - name: existing-mono-inrepo-noport-noingress-autodeploy-20250826183838
+        image: ghcr.io/existing-mono-inrepo-noport-noingress-autodeploy-20250826183838:latest
+        resources:
+          requests:
+            cpu: 200m
+            memory: 512Mi
+          limits:
+            cpu: 1000m
+            memory: 2048Mi
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: existing-mono-inrepo-noport-noingress-autodeploy-20250826183838-container-vars
+    metadata:
+      labels:
+        app: existing-mono-inrepo-noport-noingress-autodeploy-20250826183838

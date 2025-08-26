@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: existing-mono-inrepo-noport-noingress-autodeploy-20250826183838
+spec:
+  ports:
+  selector:
+    app: existing-mono-inrepo-noport-noingress-autodeploy-20250826183838
